@@ -102,40 +102,14 @@ body {
 .brand-mark {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
   pointer-events: auto;
 }
 
-/* Sello de marca Gestión RH en rojo oficial #C21C25 */
-.brand-seal {
-  width: 3px;
-  height: 30px;
-  border-radius: 2px;
-  background: var(--brand-red);
-}
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.brand-name {
-  font-size: clamp(0.95rem, 1.15vw, 1.12rem);
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-primary);
-  line-height: 1;
-}
-
-.brand-group {
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  line-height: 1;
+.brand-logo {
+  display: block;
+  height: clamp(32px, 3.8vh, 44px);
+  width: auto;
+  object-fit: contain;
 }
 
 .chrome-controls {
