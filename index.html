@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Gestión RH | Cierre anual 2026</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2311141a'/%3E%3Crect x='7' y='7' width='5' height='18' rx='2' fill='%23c21c25'/%3E%3Crect x='15' y='7' width='10' height='18' rx='2' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles/theme-gestion-rh.css" />
+  <link rel="stylesheet" href="./styles/stage.css" />
+</head>
+<body>
+  <!-- Fondo arquitectónico azul marino + retícula fina + luz diagonal -->
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop-grid"></div>
+    <div class="backdrop-beam"></div>
+    <div class="backdrop-beam backdrop-beam--secondary"></div>
+  </div>
+
+  <!-- Barra superior editorial -->
+  <header class="chrome-bar">
+    <div class="brand-mark" aria-label="Gestión RH — Grupo DASS">
+      <div class="brand-seal" aria-hidden="true"></div>
+      <div class="brand-text">
+        <span class="brand-name">Gestión RH</span>
+        <span class="brand-group">Grupo DASS</span>
+      </div>
+    </div>
+
+    <div class="chrome-controls">
+      <div class="chapter-pill" aria-live="polite">
+        <strong id="chapterCurrent">01</strong>
+        <span>/ 07</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span id="chapterName">Portada</span>
+      </div>
+
+      <button id="fullscreenBtn" class="icon-btn" type="button" aria-pressed="false" aria-label="Alternar pantalla completa (tecla F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+          <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+          <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+          <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+        </svg>
+        <span>Pantalla completa</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Indicador discreto de capítulos -->
+  <nav id="chapterRail" class="chapter-rail" aria-label="Capítulos de la presentación"></nav>
+
+  <!-- Escenario fijo de escritorio (scroll-driven) -->
+  <main id="scrollRunway" class="scroll-runway" aria-label="Presentación de cierre anual 2026">
+    <div class="sticky-stage">
+      <div class="stage-canvas" aria-hidden="true">
+        <svg id="luminousSvg" class="luminous-svg" role="img" aria-label="Panel azul arquitectónico evolutivo"></svg>
+      </div>
+      <div id="scenesLayer" class="scenes-layer"></div>
+    </div>
+  </main>
+
+  <!-- Modo flujo normal para móvil y prefers-reduced-motion -->
+  <main id="staticFlow" class="static-flow" aria-label="Presentación de cierre anual 2026 (modo lectura)"></main>
+
+  <!-- Progreso general -->
+  <div class="progress-track" aria-hidden="true">
+    <div id="progressFill" class="progress-fill"></div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+/*
+ * Plantilla de paleta para futura versión EHS (NO cargada en Gestión RH).
+ * Duplicar index.html para EHS, enlazar este archivo en lugar de theme-gestion-rh.css
+ * y cargar un archivo de datos independiente en data/ehs-2026.js.
+ */
+
+:root {
+  --bg-void: #03060f;
+  --bg-night: #060b19;
+  --bg-panel: rgba(10, 16, 34, 0.72);
+  --bg-panel-strong: rgba(11, 18, 38, 0.88);
+
+  --grid-line: rgba(210, 224, 255, 0.042);
+  --grid-accent: rgba(16, 185, 129, 0.08);
+
+  /* Ejemplo de acento para EHS (ajustar a color oficial de marca) */
+  --accent-primary: #10b981;
+  --accent-bright: #34d399;
+  --accent-core: #6ee7b7;
+  --accent-deep: #065f46;
+  --accent-glow: rgba(16, 185, 129, 0.42);
+  --accent-glow-soft: rgba(16, 185, 129, 0.16);
+  --accent-border: rgba(52, 211, 153, 0.34);
+
+  --series-2025: #6f829e;
+  --series-2025-soft: rgba(111, 130, 158, 0.28);
+  --caution: #e5a035;
+  --caution-bg: rgba(229, 160, 53, 0.12);
+  --caution-border: rgba(229, 160, 53, 0.42);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #c5d0e4;
+  --text-muted: #8696b3;
+  --border-subtle: rgba(226, 232, 240, 0.12);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+}

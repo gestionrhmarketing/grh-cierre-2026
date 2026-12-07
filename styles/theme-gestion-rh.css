@@ -1,0 +1,54 @@
+/*
+ * Paleta oficial — Gestión RH | Cierre anual 2026
+ * Rojo oficial de marca: #C21C25 (fuente: identidad Gestión RH / Grupo DASS)
+ * con variante profunda #7A1F35 (fuente: Reporte Ejecutivo DOCX).
+ * Dominante: Grafito arquitectónico con luz diagonal en el rojo de marca,
+ * textos en blanco puro y grises neutros para datos de comparación.
+ */
+
+:root {
+  /* Superficies dominantes: Grafito editorial */
+  --bg-canvas: #0b0d11;
+  --bg-graphite-deep: #11141a;
+  --bg-graphite-mid: #191d25;
+  --bg-graphite-soft: #242933;
+
+  /* Rojo oficial Gestión RH */
+  --brand-red: #c21c25;
+  --brand-red-deep: #7a1f35;
+  --brand-red-dark: #8e141c;
+  --brand-red-soft: rgba(194, 28, 37, 0.2);
+
+  /* Grises neutros para datos comparativos (2025) */
+  --comp-gray-light: #a3aab6;
+  --comp-gray-mid: #747c8a;
+  --comp-gray-dark: #383e49;
+
+  /* Paneles oscuros editoriales bien definidos */
+  --panel-dark: rgba(15, 18, 24, 0.9);
+  --panel-elevated: rgba(24, 28, 36, 0.84);
+  --panel-track: rgba(29, 34, 43, 0.82);
+  --panel-border: rgba(255, 255, 255, 0.13);
+  --panel-border-strong: rgba(255, 255, 255, 0.24);
+
+  /* Retícula arquitectónica fina */
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --grid-line-panel: rgba(255, 255, 255, 0.055);
+
+  /* Señal de cautela (caída de margen) */
+  --caution: #e5a035;
+  --caution-bg: rgba(229, 160, 53, 0.13);
+  --caution-border: rgba(229, 160, 53, 0.44);
+
+  /* Contraste tipográfico */
+  --text-primary: #ffffff;
+  --text-secondary: #d7dbe2;
+  --text-muted: #98a0ae;
+
+  /* Márgenes editoriales compartidos entre encabezado y contenido */
+  --stage-pad-x: clamp(56px, 6vw, 108px);
+
+  /* Tipografía 100% local (sin fuentes externas) */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+}
