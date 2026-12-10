@@ -63,7 +63,7 @@ export const PRESENTATION_DATA = Object.freeze({
       id: 'desglose-mensual',
       index: 3,
       label: 'Desglose mes a mes',
-      kicker: '02 · Desglose mes por mes',
+      kicker: '01.5 · Desglose mes por mes',
       title: 'Facturación 2025 vs. 2026 mes por mes',
       periodLabel: 'Corte enero–noviembre · Misma escala en MXN',
       summary: '2026 superó a 2025 en 8 de 11 meses (+$2,292,579.38 MXN acumulados)',
@@ -97,10 +97,40 @@ export const PRESENTATION_DATA = Object.freeze({
       note: 'Solo febrero, abril y junio quedaron debajo de 2025. Utilidad final: $2,572,093.85 MXN (+48.3%); margen: 71.5% → 54.5% (−17 p.p.).',
     },
 
-    // 04. Número de Servicios (Normas entregadas, Cursos impartidos, Clientes de RH vs 2025)
+    // 04. Ingresos 2025 vs 2026 (Mes por mes) — Solo GRH
+    {
+      id: 'ingresos-mensual',
+      index: 4,
+      label: 'Ingresos 25 vs 26',
+      kicker: '02 · Ingresos 2025 vs. 2026 (Mes por mes)',
+      title: 'Ingresos efectivamente cobrados (GRH)',
+      summary: 'Cobranza acumulada enero–noviembre: $2,985,656.99 MXN en 2026 frente a $3,229,160.79 MXN en 2025 (−7.5%)',
+      total2025: 3229160.79,
+      total2026: 2985656.99,
+      diff: -243503.80,
+      diffPct: -7.5,
+      scaleMax: 650000,
+      unit: 'MXN',
+      months: [
+        { short: 'Ene', y2025: 259682.82, y2026: 173259.22, highlight: false },
+        { short: 'Feb', y2025: 361373.00, y2026: 301697.06, highlight: false },
+        { short: 'Mar', y2025: 106563.14, y2026: 357568.61, highlight: false },
+        { short: 'Abr', y2025: 521536.00, y2026: 166468.10, highlight: false },
+        { short: 'May', y2025: 47982.24, y2026: 24157.00, highlight: false },
+        { short: 'Jun', y2025: 185736.00, y2026: 540648.72, highlight: true },
+        { short: 'Jul', y2025: 277337.44, y2026: 229529.20, highlight: false },
+        { short: 'Ago', y2025: 345955.50, y2026: 342643.98, highlight: false },
+        { short: 'Sep', y2025: 244400.79, y2026: 342402.97, highlight: false },
+        { short: 'Oct', y2025: 635695.37, y2026: 267742.31, highlight: false },
+        { short: 'Nov', y2025: 242898.49, y2026: 239539.82, highlight: false },
+      ],
+      note: '2026 superó a 2025 en 3 de 11 meses (marzo, junio y septiembre). Pico de cobranza 2026 en junio ($540,648.72 MXN).',
+    },
+
+    // 05. Número de Servicios (Normas entregadas, Cursos impartidos, Clientes de RH vs 2025)
     {
       id: 'servicios',
-      index: 4,
+      index: 5,
       label: 'Número de servicios',
       kicker: '03 · Número de servicios',
       title: 'Servicios entregados en 2026',
