@@ -1,6 +1,7 @@
 /**
  * Orquestador de la presentación Gestión RH | Cierre anual 2026.
- * Renderiza el contenido aprobado desde `data/gestion-rh-2026.js`.
+ * 12 capítulos: Portada + 10 secciones ejecutivas solicitadas + Cierre.
+ * Renderiza tanto el escenario fijo de escritorio como el modo lectura móvil/movimiento reducido.
  */
 
 import { PRESENTATION_DATA } from '../data/gestion-rh-2026.js';
@@ -17,10 +18,10 @@ function smoothstep(edge0, edge1, x) {
 }
 
 function buildDesktopScenes(container, data) {
-  const [c0, c1, c2, c3, c4, c5, c6] = data.chapters;
+  const [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11] = data.chapters;
 
   container.innerHTML = `
-    <!-- 1. Portada (panel azul completo, marca arriba izq., título abajo izq.) -->
+    <!-- 01. Portada -->
     <article class="scene scene--portada" data-chapter="0" aria-label="Portada">
       <div class="portada-bottom">
         <div>
@@ -29,21 +30,17 @@ function buildDesktopScenes(container, data) {
         </div>
         <div class="portada-meta">
           <p class="portada-areas">${c0.subtitle}</p>
-          <div class="scroll-hint">
-            <span class="scroll-hint-line" aria-hidden="true"></span>
-            <span>${c0.hint}</span>
-          </div>
+          <p class="editorial-note">${c0.periodNote}</p>
         </div>
       </div>
     </article>
 
-    <!-- 2. Ventas (bloque editorial superior + 2 barras anchas cobalto/azul claro + 3 paneles de apoyo) -->
-    <article class="scene scene--ventas" data-chapter="1" aria-label="Ventas">
+    <!-- 02. Facturación 2025 y 2026 -->
+    <article class="scene scene--ventas" data-chapter="1" aria-label="Facturación 2025 y 2026">
       <div class="ventas-header">
         <div>
           <div class="kicker">${c1.kicker}</div>
           <h2 class="scene-title">${c1.title}</h2>
-          <div class="period-badge">${c1.periodLabel}</div>
         </div>
         <div class="ventas-hero-block">
           <div class="hero-number">${formatMXN(c1.revenue.current)}<span class="currency">${c1.revenue.unit}</span></div>
@@ -56,28 +53,25 @@ function buildDesktopScenes(container, data) {
 
       <div class="ventas-bars-spacer" aria-hidden="true"></div>
 
-      <div class="ventas-kpis" data-sub="ventas">
-        <div class="kpi-card kpi-card--featured">
-          <span class="kpi-card-eyebrow">Cumplimiento de meta</span>
-          <span class="kpi-card-val">${c1.goalAttainment.label}</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-card-eyebrow">Cartera anual</span>
-          <span class="kpi-card-val">${c1.clients.servedLabel}</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-card-eyebrow">Adquisición</span>
-          <span class="kpi-card-val">${c1.clients.newLabel}</span>
-        </div>
+      <div class="ventas-kpis" data-sub="facturacion">
+        ${c1.areas
+          .map(
+            (a, idx) => `
+          <div class="kpi-card ${idx === 0 ? 'kpi-card--featured' : ''}">
+            <span class="kpi-card-eyebrow">${a.name}</span>
+            <span class="kpi-card-val">${formatMXN(a.amount)} · ${a.growth}</span>
+          </div>
+        `
+          )
+          .join('')}
       </div>
     </article>
 
-    <!-- 3. Mes a mes -->
-    <article class="scene scene--split" data-chapter="2" aria-label="El año mes a mes">
+    <!-- 03. Ingresos 2025 vs 2026 (Mes por mes) -->
+    <article class="scene scene--split" data-chapter="2" aria-label="Ingresos 2025 vs 2026 mes por mes">
       <div class="split-copy">
         <div class="kicker">${c2.kicker}</div>
         <h2 class="scene-title">${c2.title}</h2>
-        <div class="period-badge">${c2.periodLabel}</div>
         <p class="portada-areas">${c2.summary}.</p>
         <div class="sub-metrics">
           <div class="metric-row">
@@ -88,85 +82,183 @@ function buildDesktopScenes(container, data) {
             <span>Segundo pico · Septiembre</span>
             <strong>${formatMXN(c2.highlights[1].amount)} MXN</strong>
           </div>
+          <div class="metric-row">
+            <span>Utilidad final · Margen 71.5% → 54.5%</span>
+            <strong>${formatMXN(c2.profitability.profit2026)} (+${c2.profitability.profitGrowthPct}%)</strong>
+          </div>
         </div>
-        <p class="editorial-note">Datos reales enero–noviembre con la misma escala para 2025 y 2026; sin diciembre proyectado ni suavizado en caídas.</p>
+        <p class="editorial-note">${c2.note}</p>
       </div>
       <div></div>
     </article>
 
-    <!-- 4. Rentabilidad -->
-    <article class="scene scene--split" data-chapter="3" aria-label="Rentabilidad">
+    <!-- 04. Número de Servicios -->
+    <article class="scene scene--split" data-chapter="3" aria-label="Número de servicios">
       <div class="split-copy">
         <div class="kicker">${c3.kicker}</div>
         <h2 class="scene-title">${c3.title}</h2>
         <div class="period-badge">${c3.periodLabel}</div>
-        <div class="hero-number">${formatMXN(c3.profit.current)}<span class="currency">${c3.profit.unit}</span></div>
+        <div class="hero-number">${c3.courses.current}<span class="currency">cursos en 2026</span></div>
         <div class="delta-line">
-          <span>Utilidad final</span>
-          <span class="delta-pill">+${c3.profit.growthPct}%</span>
+          <span>frente a ${c3.courses.previous} en 2025</span>
+          <span class="delta-pill">+${c3.courses.delta} · +${c3.courses.growthPct}%</span>
         </div>
         <div class="sub-metrics">
-          <div class="metric-row metric-row--caution">
-            <span>Cambio de margen: ${c3.margin.previousPct}% → ${c3.margin.currentPct}%</span>
-            <strong>${c3.margin.deltaLabel}</strong>
+          <div class="metric-row">
+            <span>Estudios socioeconómicos</span>
+            <strong>${c3.rhServices.studies}</strong>
+          </div>
+          <div class="metric-row">
+            <span>Clientes atendidos · Picos de cursos</span>
+            <strong>${c3.clientsRH.total2026} · ${c3.courses.peaks}</strong>
+          </div>
+          <div class="metric-row">
+            <span>Normatividad</span>
+            <strong>Proyecto NOM-035</strong>
           </div>
         </div>
-        <p class="editorial-note">${c3.margin.note}</p>
       </div>
       <div></div>
     </article>
 
-    <!-- 5. Capacitación -->
-    <article class="scene scene--split" data-chapter="4" aria-label="Capacitación">
+    <!-- 05. Metas 2026 -->
+    <article class="scene scene--split" data-chapter="4" aria-label="Metas 2026">
       <div class="split-copy">
         <div class="kicker">${c4.kicker}</div>
         <h2 class="scene-title">${c4.title}</h2>
         <div class="period-badge">${c4.periodLabel}</div>
-        <div class="hero-number">${c4.courses.current}<span class="currency">cursos en 2026</span></div>
-        <div class="delta-line">
-          <span>frente a ${c4.courses.previous} en 2025</span>
-          <span class="delta-pill">+${c4.courses.delta} cursos · +${c4.courses.growthPct}%</span>
-        </div>
+        <div class="hero-number">${c4.revenueGoal.attainmentPct}%<span class="currency">de la meta de facturación</span></div>
         <div class="sub-metrics">
           <div class="metric-row">
-            <span>Meses de mayor volumen</span>
-            <strong>Junio (${c4.peaks[0].count}) · Julio (${c4.peaks[1].count})</strong>
+            <span>Meta: +25% (${formatMXN(3032178.58)})</span>
+            <strong>Logrado: ${formatMXN(c4.revenueGoal.actual)}</strong>
+          </div>
+          <div class="metric-row">
+            <span>Adquisición comercial</span>
+            <strong>${c4.clientsGoal.resultLabel}</strong>
           </div>
         </div>
+        <p class="editorial-note">${c4.otherAreasNote}</p>
       </div>
       <div></div>
     </article>
 
-    <!-- 6. Reclutamiento y Selección -->
-    <article class="scene scene--split" data-chapter="5" aria-label="Reclutamiento y Selección">
+    <!-- 06. Volumen y Cartera atendida en el 2026 -->
+    <article class="scene scene--split" data-chapter="5" aria-label="Volumen y cartera atendida en 2026">
       <div class="split-copy">
         <div class="kicker">${c5.kicker}</div>
         <h2 class="scene-title">${c5.title}</h2>
         <div class="period-badge">${c5.periodLabel}</div>
-        <div class="hero-number">${c5.studies.count}<span class="currency">${c5.studies.label}</span></div>
-        <div class="sub-metrics" data-sub="reclutamiento">
+        <div class="hero-number">${c5.clientsTotal}<span class="currency">clientes atendidos</span></div>
+        <div class="sub-metrics">
           <div class="metric-row">
-            <span>Cobertura externa</span>
-            <strong>${c5.placements.external.count} ${c5.placements.external.label}</strong>
+            <span>Clientes activos recurrentes (+1 vez)</span>
+            <strong>${c5.clientsRecurring} clientes</strong>
           </div>
           <div class="metric-row">
-            <span>Movilidad interna</span>
-            <strong>${c5.placements.internal.count} ${c5.placements.internal.label}</strong>
+            <span>Clientes nuevos incorporados</span>
+            <strong>${c5.clientsNew} clientes</strong>
           </div>
         </div>
-        <p class="editorial-note">${c5.placements.separationNote}</p>
+        <p class="editorial-note">${c5.note}</p>
       </div>
       <div></div>
     </article>
 
-    <!-- 7. Cierre -->
-    <article class="scene scene--split" data-chapter="6" aria-label="Cierre">
+    <!-- 07. Quiénes éramos y quiénes somos -->
+    <article class="scene scene--split" data-chapter="6" aria-label="Quiénes éramos y quiénes somos">
       <div class="split-copy">
         <div class="kicker">${c6.kicker}</div>
-        <h2 class="scene-title serif-italic" style="font-size:clamp(2.8rem,4.8vw,4.8rem)">${c6.titleItalic}</h2>
-        <p class="portada-areas">${c6.priorityHeading}</p>
+        <h2 class="scene-title">${c6.title}</h2>
+        <div class="period-badge">${c6.periodLabel}</div>
+        <p class="portada-areas">${c6.before.summary}</p>
+        <p class="portada-areas" style="color:var(--text-primary)">${c6.now.summary}</p>
+        <p class="editorial-note">«${c6.quote}»</p>
+      </div>
+      <div></div>
+    </article>
+
+    <!-- 08. Cuántas personas éramos en 2025 y cuántas somos en 2026 -->
+    <article class="scene scene--split" data-chapter="7" aria-label="Equipo 2025 vs 2026">
+      <div class="split-copy">
+        <div class="kicker">${c7.kicker}</div>
+        <h2 class="scene-title">${c7.title}</h2>
+        <div class="period-badge">${c7.periodLabel}</div>
+        <div class="hero-number">${c7.y2025.display} → ${c7.y2026.display}<span class="currency">personas</span></div>
+        <div class="sub-metrics">
+          <div class="metric-row">
+            <span>2025</span>
+            <strong>${c7.y2025.label}</strong>
+          </div>
+          <div class="metric-row">
+            <span>2026</span>
+            <strong>${c7.y2026.label}</strong>
+          </div>
+        </div>
+        <p class="editorial-note">${c7.y2025.note}</p>
+      </div>
+      <div></div>
+    </article>
+
+    <!-- 09. Qué aprendimos en el 2026 -->
+    <article class="scene scene--split" data-chapter="8" aria-label="Qué aprendimos en el 2026">
+      <div class="split-copy">
+        <div class="kicker">${c8.kicker}</div>
+        <h2 class="scene-title">${c8.title}</h2>
+        <div class="period-badge">${c8.periodLabel}</div>
+        <p class="portada-areas">${c8.coreLearning}</p>
+        <p class="editorial-note">Reto clave atendido: mantener la continuidad de los servicios y cuidar la rentabilidad ante requerimientos simultáneos.</p>
+      </div>
+      <div></div>
+    </article>
+
+    <!-- 10. Porcentaje de Crecimiento vs. el año anterior -->
+    <article class="scene scene--split" data-chapter="9" aria-label="Porcentaje de crecimiento vs año anterior">
+      <div class="split-copy">
+        <div class="kicker">${c9.kicker}</div>
+        <h2 class="scene-title">${c9.title}</h2>
+        <div class="period-badge">${c9.periodLabel}</div>
+        <div class="hero-number">${c9.headlinePct}</div>
+        <p class="portada-areas" style="margin-top:-6px">${c9.headlineLabel}</p>
+        <div class="sub-metrics">
+          <div class="metric-row">
+            <span>Motor principal · Reclutamiento (ESE)</span>
+            <strong>+309.7%</strong>
+          </div>
+          <div class="metric-row">
+            <span>Utilidad final · Cursos impartidos</span>
+            <strong>+48.3% · +35.6%</strong>
+          </div>
+          <div class="metric-row metric-row--caution">
+            <span>Margen de utilidad final (71.5% → 54.5%)</span>
+            <strong>−17.0 p.p.</strong>
+          </div>
+        </div>
+      </div>
+      <div></div>
+    </article>
+
+    <!-- 11. Metas para el 2027 -->
+    <article class="scene scene--split" data-chapter="10" aria-label="Metas para el 2027">
+      <div class="split-copy">
+        <div class="kicker">${c10.kicker}</div>
+        <h2 class="scene-title">${c10.title}</h2>
+        <div class="period-badge">${c10.periodLabel}</div>
         <ul class="priority-list">
-          ${c6.priorities.map((p) => `<li>${p}</li>`).join('')}
+          ${c10.suggestedTargets.map((item) => `<li>${item}</li>`).join('')}
+        </ul>
+      </div>
+      <div></div>
+    </article>
+
+    <!-- 12. Cierre -->
+    <article class="scene scene--split" data-chapter="11" aria-label="Cierre">
+      <div class="split-copy">
+        <div class="kicker">${c11.kicker}</div>
+        <h2 class="scene-title serif-italic" style="font-size:clamp(2.8rem,4.8vw,4.8rem)">${c11.titleItalic}</h2>
+        <p class="portada-areas">${c11.closingCopy}</p>
+        <ul class="priority-list">
+          ${c11.priorities.map((p) => `<li>${p}</li>`).join('')}
         </ul>
       </div>
       <div></div>
@@ -188,8 +280,8 @@ function buildStaticMonthlySVG(c2) {
     .map((tick) => {
       const y = padT + plotH - (tick / c2.scaleMax) * plotH;
       return `
-        <line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="rgba(191,219,254,0.14)" />
-        <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#8ea9d4" font-size="11">${tick === 0 ? '$0' : '$' + tick / 1000 + 'k'}</text>
+        <line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="rgba(255,255,255,0.12)" />
+        <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#98a0ae" font-size="11">${tick === 0 ? '$0' : '$' + tick / 1000 + 'k'}</text>
       `;
     })
     .join('');
@@ -204,13 +296,13 @@ function buildStaticMonthlySVG(c2) {
         <rect x="${cx - 13}" y="${padT + plotH - h25}" width="11" height="${h25}" rx="2" fill="#9ca3af" />
         <rect x="${cx + 1}" y="${padT + plotH - h26}" width="13" height="${h26}" rx="3" fill="${fill26}" />
         ${m.highlight ? `<text x="${cx + 7}" y="${padT + plotH - h26 - 6}" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">${formatCompactK(m.y2026)}</text>` : ''}
-        <text x="${cx}" y="${h - 10}" text-anchor="middle" fill="${m.highlight ? '#ffffff' : '#8ea9d4'}" font-size="11" font-weight="${m.highlight ? '700' : '500'}">${m.short}</text>
+        <text x="${cx}" y="${h - 10}" text-anchor="middle" fill="${m.highlight ? '#ffffff' : '#98a0ae'}" font-size="11" font-weight="${m.highlight ? '700' : '500'}">${m.short}</text>
       `;
     })
     .join('');
 
   return `
-    <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Comparativa mensual de facturación 2025 vs 2026 de enero a noviembre">
+    <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Comparativa mensual 2025 vs 2026 de enero a noviembre">
       ${gridLines}
       ${bars}
     </svg>
@@ -218,48 +310,35 @@ function buildStaticMonthlySVG(c2) {
 }
 
 function buildStaticFlow(container, data) {
-  const [c0, c1, c2, c3, c4, c5, c6] = data.chapters;
+  const [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11] = data.chapters;
 
   container.innerHTML = `
     <section class="flow-section flow-section--hero">
       <div class="portada-kicker">${c0.kicker}</div>
       <h1>${c0.title} <span class="serif-italic">${c0.titleItalic}</span></h1>
       <p class="portada-areas">${c0.subtitle}</p>
+      <p class="editorial-note">${c0.periodNote}</p>
     </section>
 
     <section class="flow-section">
       <div class="kicker">${c1.kicker}</div>
       <h2>${c1.title}</h2>
-      <div class="period-badge">${c1.periodLabel}</div>
-      <div class="flow-hero-num">${formatMXN(c1.revenue.current)} <span style="font-size:0.42em;color:var(--bg-sky-soft)">MXN</span></div>
+      <div class="flow-hero-num">${formatMXN(c1.revenue.current)} <span style="font-size:0.42em;color:var(--text-muted)">MXN</span></div>
       <div class="delta-line" style="justify-content:flex-start">
         <span>frente a ${formatMXN(c1.revenue.previous)} MXN en 2025</span>
         <span class="delta-pill">+${c1.revenue.growthPct}%</span>
       </div>
       <div class="flow-grid-2">
-        <div class="flow-stat">
-          <div class="flow-stat-val">155.6%</div>
-          <div class="flow-stat-label">de la meta de facturación</div>
-        </div>
-        <div class="flow-stat">
-          <div class="flow-stat-val">42</div>
-          <div class="flow-stat-label">clientes atendidos</div>
-        </div>
-        <div class="flow-stat">
-          <div class="flow-stat-label" style="font-size:0.74rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-muted);margin-top:0;margin-bottom:4px">Adquisición</div>
-          <div class="flow-stat-val">${c1.clients.newLabel}</div>
-        </div>
+        ${c1.areas.map((a) => `<div class="flow-stat"><div class="flow-stat-val">${formatMXN(a.amount)}</div><div class="flow-stat-label">${a.name} · ${a.growth}</div></div>`).join('')}
       </div>
     </section>
 
     <section class="flow-section">
       <div class="kicker">${c2.kicker}</div>
       <h2>${c2.title}</h2>
-      <div class="period-badge">${c2.periodLabel}</div>
-      <p class="portada-areas">${c2.summary}. Destacan Mayo (${formatMXN(c2.highlights[0].amount)} MXN) y Septiembre (${formatMXN(c2.highlights[1].amount)} MXN).</p>
-      <div class="flow-visual">
-        ${buildStaticMonthlySVG(c2)}
-      </div>
+      <p class="portada-areas">${c2.summary}.</p>
+      <div class="flow-visual">${buildStaticMonthlySVG(c2)}</div>
+      <p class="editorial-note" style="margin-top:12px">${c2.note}</p>
     </section>
 
     <section class="flow-section">
@@ -267,58 +346,80 @@ function buildStaticFlow(container, data) {
       <h2>${c3.title}</h2>
       <div class="period-badge">${c3.periodLabel}</div>
       <div class="flow-grid-2">
-        <div class="flow-stat">
-          <div class="flow-stat-val">${formatMXN(c3.profit.current)}</div>
-          <div class="flow-stat-label">Utilidad final MXN (+${c3.profit.growthPct}% vs. 2025)</div>
-        </div>
-        <div class="flow-stat flow-stat--caution">
-          <div class="flow-stat-val">71.5% → 54.5%</div>
-          <div class="flow-stat-label">${c3.margin.deltaLabel} · ${c3.margin.note}</div>
-        </div>
+        <div class="flow-stat"><div class="flow-stat-val">${c3.courses.previous} → ${c3.courses.current}</div><div class="flow-stat-label">Cursos impartidos (+${c3.courses.growthPct}% · ${c3.courses.peaks})</div></div>
+        <div class="flow-stat"><div class="flow-stat-val">${c3.rhServices.studies}</div><div class="flow-stat-label">Estudios socioeconómicos · ${c3.rhServices.psychometric} psicométricas · ${c3.rhServices.polygraph} polígrafo</div></div>
+        <div class="flow-stat"><div class="flow-stat-val">${c3.clientsRH.total2026}</div><div class="flow-stat-label">${c3.clientsRH.note}</div></div>
+        <div class="flow-stat"><div class="flow-stat-val">NOM-035</div><div class="flow-stat-label">${c3.norms.label}</div></div>
       </div>
     </section>
 
     <section class="flow-section">
       <div class="kicker">${c4.kicker}</div>
       <h2>${c4.title}</h2>
-      <div class="period-badge">${c4.periodLabel}</div>
       <div class="flow-grid-2">
-        <div class="flow-stat">
-          <div class="flow-stat-val">${c4.courses.previous} → ${c4.courses.current}</div>
-          <div class="flow-stat-label">cursos (+${c4.courses.delta} cursos · +${c4.courses.growthPct}%)</div>
-        </div>
-        <div class="flow-stat">
-          <div class="flow-stat-val">Jun (45) · Jul (42)</div>
-          <div class="flow-stat-label">Meses con mayor número de cursos</div>
-        </div>
+        <div class="flow-stat"><div class="flow-stat-val">${c4.revenueGoal.attainmentPct}%</div><div class="flow-stat-label">Cumplimiento de meta de facturación (${formatMXN(c4.revenueGoal.actual)})</div></div>
+        <div class="flow-stat"><div class="flow-stat-val">17</div><div class="flow-stat-label">${c4.clientsGoal.resultLabel}</div></div>
       </div>
+      <p class="editorial-note" style="margin-top:12px">${c4.otherAreasNote}</p>
     </section>
 
     <section class="flow-section">
       <div class="kicker">${c5.kicker}</div>
       <h2>${c5.title}</h2>
-      <div class="period-badge">${c5.periodLabel}</div>
-      <div class="flow-hero-num">${c5.studies.count} <span style="font-size:0.42em;color:var(--text-secondary)">${c5.studies.label}</span></div>
       <div class="flow-grid-2">
-        <div class="flow-stat">
-          <div class="flow-stat-val">${c5.placements.external.count}</div>
-          <div class="flow-stat-label">${c5.placements.external.label}</div>
-        </div>
-        <div class="flow-stat">
-          <div class="flow-stat-val">${c5.placements.internal.count}</div>
-          <div class="flow-stat-label">${c5.placements.internal.label}</div>
-        </div>
+        <div class="flow-stat"><div class="flow-stat-val">${c5.clientsTotal}</div><div class="flow-stat-label">Clientes atendidos</div></div>
+        <div class="flow-stat"><div class="flow-stat-val">${c5.clientsRecurring}</div><div class="flow-stat-label">Clientes recurrentes</div></div>
+        <div class="flow-stat"><div class="flow-stat-val">${c5.clientsNew}</div><div class="flow-stat-label">Clientes nuevos</div></div>
       </div>
-      <p class="editorial-note" style="margin-top:12px">${c5.placements.separationNote}</p>
+      <p class="editorial-note" style="margin-top:12px">${c5.note}</p>
+    </section>
+
+    <section class="flow-section">
+      <div class="kicker">${c6.kicker}</div>
+      <h2>${c6.title}</h2>
+      <div class="flow-grid-2">
+        <div class="flow-stat"><div class="flow-stat-val" style="font-size:1.25rem">${c6.before.year}</div><div class="flow-stat-label">${c6.before.summary}</div></div>
+        <div class="flow-stat"><div class="flow-stat-val" style="font-size:1.25rem">${c6.now.year}</div><div class="flow-stat-label">${c6.now.summary}</div></div>
+      </div>
+    </section>
+
+    <section class="flow-section">
+      <div class="kicker">${c7.kicker}</div>
+      <h2>${c7.title}</h2>
+      <div class="flow-grid-2">
+        <div class="flow-stat"><div class="flow-stat-val">${c7.y2025.display}</div><div class="flow-stat-label">${c7.y2025.label} · ${c7.y2025.note}</div></div>
+        <div class="flow-stat"><div class="flow-stat-val">${c7.y2026.display}</div><div class="flow-stat-label">${c7.y2026.label} · ${c7.y2026.note}</div></div>
+      </div>
+    </section>
+
+    <section class="flow-section">
+      <div class="kicker">${c8.kicker}</div>
+      <h2>${c8.title}</h2>
+      <p class="portada-areas">${c8.coreLearning}</p>
+      <ul class="priority-list">${c8.pillars.map((p) => `<li><strong>${p.name}:</strong>&nbsp;${p.desc}</li>`).join('')}</ul>
+    </section>
+
+    <section class="flow-section">
+      <div class="kicker">${c9.kicker}</div>
+      <h2>${c9.title}</h2>
+      <div class="flow-grid-2">
+        ${c9.metrics.map((m) => `<div class="flow-stat"><div class="flow-stat-val">${m.value}</div><div class="flow-stat-label">${m.label}</div></div>`).join('')}
+      </div>
+    </section>
+
+    <section class="flow-section">
+      <div class="kicker">${c10.kicker}</div>
+      <h2>${c10.title}</h2>
+      <div class="flow-grid-2">
+        ${c10.areaPriorities.map((a) => `<div class="flow-stat"><div class="flow-stat-val" style="font-size:1.2rem">${a.area}</div><div class="flow-stat-label">${a.goal}</div></div>`).join('')}
+      </div>
+      <ul class="priority-list" style="margin-top:16px">${c10.suggestedTargets.map((s) => `<li>${s}</li>`).join('')}</ul>
     </section>
 
     <section class="flow-section flow-section--hero">
-      <div class="kicker">${c6.kicker}</div>
-      <h2 class="serif-italic">${c6.titleItalic}</h2>
-      <p class="portada-areas">${c6.priorityHeading}</p>
-      <ul class="priority-list">
-        ${c6.priorities.map((p) => `<li>${p}</li>`).join('')}
-      </ul>
+      <div class="kicker">${c11.kicker}</div>
+      <h2 class="serif-italic">${c11.titleItalic}</h2>
+      <p class="portada-areas">${c11.closingCopy}</p>
     </section>
   `;
 }
@@ -326,24 +427,29 @@ function buildStaticFlow(container, data) {
 function init() {
   document.title = PRESENTATION_DATA.brand.documentTitle;
 
+  const totalChapters = PRESENTATION_DATA.chapters.length;
   const scenesLayer = document.getElementById('scenesLayer');
   const staticFlow = document.getElementById('staticFlow');
   const luminousSvg = document.getElementById('luminousSvg');
   const runwayEl = document.getElementById('scrollRunway');
   const railEl = document.getElementById('chapterRail');
   const chapterCurrentEl = document.getElementById('chapterCurrent');
+  const chapterTotalEl = document.getElementById('chapterTotal');
   const chapterNameEl = document.getElementById('chapterName');
   const progressFillEl = document.getElementById('progressFill');
   const fullscreenBtn = document.getElementById('fullscreenBtn');
   const beamPrimary = document.querySelector('.backdrop-beam');
   const beamSecondary = document.querySelector('.backdrop-beam--secondary');
 
+  if (chapterTotalEl) {
+    chapterTotalEl.textContent = `/ ${String(totalChapters).padStart(2, '0')}`;
+  }
+
   buildDesktopScenes(scenesLayer, PRESENTATION_DATA);
   buildStaticFlow(staticFlow, PRESENTATION_DATA);
 
   const chapterEls = Array.from(scenesLayer.querySelectorAll('.scene'));
-  const subVentas = scenesLayer.querySelector('[data-sub="ventas"]');
-  const subRS = scenesLayer.querySelector('[data-sub="reclutamiento"]');
+  const subFact = scenesLayer.querySelector('[data-sub="facturacion"]');
 
   railEl.innerHTML = PRESENTATION_DATA.chapters
     .map(
@@ -360,9 +466,8 @@ function init() {
 
   const engine = initScrollEngine({
     runwayEl,
-    chapterCount: PRESENTATION_DATA.chapters.length,
+    chapterCount: totalChapters,
     onProgress(t, normalized) {
-      // Actualización directa por GPU transform (sin tocar variables en :root para evitar recálculo global en Safari)
       const bx = (normalized * 120 - 36).toFixed(1);
       const by = (normalized * 44 - 14).toFixed(1);
       if (beamPrimary) {
@@ -373,13 +478,11 @@ function init() {
       }
       progressFillEl.style.transform = `scaleX(${normalized.toFixed(4)})`;
 
-      // Solapamiento breve entre texto saliente y entrante (sin cuadros vacíos entre capítulos)
       chapterEls.forEach((el, idx) => {
         let opacity = 0;
         let translateY = 0;
 
         if (idx === 0) {
-          // Portada sale entre 0.48 y 0.96 mientras Ventas entra desde 0.68
           const fadeOut = 1 - smoothstep(0.48, 0.96, t);
           opacity = fadeOut;
           translateY = (1 - fadeOut) * -18;
@@ -399,11 +502,8 @@ function init() {
         el.classList.toggle('is-active', opacity > 0.45);
       });
 
-      if (subVentas) {
-        subVentas.style.setProperty('--sub-reveal', smoothstep(1.24, 1.54, t).toFixed(3));
-      }
-      if (subRS) {
-        subRS.style.setProperty('--sub-reveal', smoothstep(5.32, 5.62, t).toFixed(3));
+      if (subFact) {
+        subFact.style.setProperty('--sub-reveal', smoothstep(1.24, 1.54, t).toFixed(3));
       }
 
       frameMorph.render(t);

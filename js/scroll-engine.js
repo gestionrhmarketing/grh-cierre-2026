@@ -11,8 +11,12 @@ function clamp(v, min = 0, max = 1) {
 
 export function initScrollEngine({ runwayEl, chapterCount, onProgress, onChapterChange }) {
   // Puntos de descanso ideales (en unidades de progreso t ∈ [0, chapterCount]) para cada capítulo
-  // Elegidos para que al navegar con teclado o dots el capítulo quede en su punto de lectura completo.
-  const CHAPTER_ANCHORS = [0.46, 1.66, 2.54, 3.54, 4.54, 5.66, 6.72];
+  const CHAPTER_ANCHORS = Array.from({ length: chapterCount }, (_, idx) => {
+    if (idx === 0) return 0.0;
+    if (idx === 1) return 1.56;
+    if (idx === chapterCount - 1) return chapterCount - 0.24;
+    return idx + 0.52;
+  });
 
   let rafId = null;
   let lastChapter = -1;
