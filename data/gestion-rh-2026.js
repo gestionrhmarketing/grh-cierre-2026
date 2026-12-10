@@ -58,13 +58,13 @@ export const PRESENTATION_DATA = Object.freeze({
       ],
     },
 
-    // 03. Ingresos 2025 vs 2026 (Mes por mes)
+    // 03. Desglose mes por mes (Facturación 2025 vs 2026)
     {
-      id: 'ingresos-mensual',
+      id: 'desglose-mensual',
       index: 3,
-      label: 'Ingresos mes a mes',
-      kicker: '02 · Ingresos 2025 vs. 2026 (Mes por mes)',
-      title: 'Ingresos 2025 vs. 2026 mes por mes',
+      label: 'Desglose mes a mes',
+      kicker: '02 · Desglose mes por mes',
+      title: 'Facturación 2025 vs. 2026 mes por mes',
       periodLabel: 'Corte enero–noviembre · Misma escala en MXN',
       summary: '2026 superó a 2025 en 8 de 11 meses (+$2,292,579.38 MXN acumulados)',
       scaleMax: 750000,
@@ -171,39 +171,18 @@ export const PRESENTATION_DATA = Object.freeze({
       note: 'La mitad de la cartera atendida (21 de 42 clientes) contrató más de una vez durante 2026, junto con la ampliación geográfica de estudios socioeconómicos.',
     },
 
-    // 07. Quiénes éramos y quiénes somos
-    {
-      id: 'identidad',
-      index: 7,
-      label: 'Quiénes somos',
-      kicker: '06 · Quiénes éramos y quiénes somos',
-      title: 'De operación puntual a equipo consolidado',
-      periodLabel: 'Evolución organizacional 2025 → 2026',
-      before: {
-        year: '2025 · Quiénes éramos',
-        summary: 'Operábamos con una estructura de entre 3 y 5 colaboradores, enfocada principalmente en atender requerimientos puntuales de capacitación y Recursos Humanos.',
-        points: ['Estructura flexible de 3 a 5 personas', 'Base de 194 cursos anuales', 'Operación concentrada en servicios tradicionales'],
-      },
-      now: {
-        year: '2026 · Quiénes somos',
-        summary: 'Consolidamos un equipo de 5 personas que amplió el alcance de servicios, fortaleció la atención comercial e incorporó Consultoría GRH y mayor cobertura regional.',
-        points: ['Equipo consolidado de 5 personas', 'Casi el doble de facturación (+94.5%)', 'Mayor coordinación entre Ventas, Capacitación y R&S'],
-      },
-      quote: 'La evolución no se refleja únicamente en el número de personas, sino también en las responsabilidades, los servicios y los resultados que hoy asumimos.',
-    },
-
-    // 08. Cuántas personas éramos en 2025 y cuántas somos en 2026
+    // 07. Cuántas personas éramos en 2025 y cuántas somos en 2026
     {
       id: 'personas',
-      index: 8,
+      index: 7,
       label: 'Equipo 25 vs 26',
-      kicker: '07 · Equipo de trabajo',
+      kicker: '06 · Equipo de trabajo',
       title: 'Cuántas personas éramos y cuántas somos',
       periodLabel: 'Estructura del equipo · 2025 vs. 2026',
       y2025: {
-        display: '3–5',
-        label: 'Entre 3 y 5 personas en 2025',
-        note: 'Dato aproximado de estructura operativa en 2025.',
+        display: '3',
+        label: '3 personas en 2025',
+        note: 'Estructura inicial de 3 personas en 2025.',
       },
       y2026: {
         display: '5',
@@ -212,12 +191,12 @@ export const PRESENTATION_DATA = Object.freeze({
       },
     },
 
-    // 09. Qué aprendimos en el 2026
+    // 08. Qué aprendimos en el 2026
     {
       id: 'aprendizaje',
-      index: 9,
+      index: 8,
       label: 'Qué aprendimos',
-      kicker: '08 · Qué aprendimos en el 2026',
+      kicker: '07 · Qué aprendimos en el 2026',
       title: 'Orden, seguimiento y trabajo coordinado',
       periodLabel: 'Aprendizaje principal y reto operativo 2026',
       coreLearning: 'Fortalecer la planeación, el seguimiento y la comunicación entre áreas permite anticiparnos a las necesidades de los clientes, mejorar la continuidad de los servicios y convertir los esfuerzos en resultados medibles.',
@@ -230,12 +209,12 @@ export const PRESENTATION_DATA = Object.freeze({
       ],
     },
 
-    // 10. Porcentaje de Crecimiento vs. el año anterior
+    // 09. Porcentaje de Crecimiento vs. el año anterior
     {
       id: 'crecimiento',
-      index: 10,
+      index: 9,
       label: 'Crecimiento vs 2025',
-      kicker: '09 · Porcentaje de crecimiento vs. el año anterior',
+      kicker: '08 · Porcentaje de crecimiento vs. el año anterior',
       title: 'Crecimiento 2026 frente a 2025',
       periodLabel: 'Variación interanual · Enero–noviembre',
       headlinePct: '+94.5%',
@@ -248,12 +227,12 @@ export const PRESENTATION_DATA = Object.freeze({
       ],
     },
 
-    // 11. Metas para el 2027
+    // 10. Metas para el 2027
     {
       id: 'metas-2027',
-      index: 11,
+      index: 10,
       label: 'Metas 2027',
-      kicker: '10 · Metas para el 2027',
+      kicker: '09 · Metas para el 2027',
       title: 'Prioridades y metas propuestas para 2027',
       periodLabel: 'Plan de consolidación · Propuestas cuantificables sujetas a validación',
       areaPriorities: [
@@ -273,10 +252,10 @@ export const PRESENTATION_DATA = Object.freeze({
       ],
     },
 
-    // 12. Cierre
+    // 11. Cierre
     {
       id: 'cierre',
-      index: 12,
+      index: 11,
       label: 'Cierre',
       kicker: 'Gestión RH · Rumbo a 2027',
       titleItalic: 'Gracias por hacerlo posible',

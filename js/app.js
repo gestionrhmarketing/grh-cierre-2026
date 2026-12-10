@@ -18,7 +18,7 @@ function smoothstep(edge0, edge1, x) {
 }
 
 function buildDesktopScenes(container, data) {
-  const [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11] = data.chapters;
+  const [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10] = data.chapters;
 
   container.innerHTML = `
     <!-- 01. Portada -->
@@ -67,8 +67,8 @@ function buildDesktopScenes(container, data) {
       </div>
     </article>
 
-    <!-- 03. Ingresos 2025 vs 2026 (Mes por mes) -->
-    <article class="scene scene--split" data-chapter="2" aria-label="Ingresos 2025 vs 2026 mes por mes">
+    <!-- 03. Desglose mes por mes -->
+    <article class="scene scene--split" data-chapter="2" aria-label="Desglose mes por mes">
       <div class="split-copy">
         <div class="kicker">${c2.kicker}</div>
         <h2 class="scene-title">${c2.title}</h2>
@@ -165,59 +165,48 @@ function buildDesktopScenes(container, data) {
       <div></div>
     </article>
 
-    <!-- 07. Quiénes éramos y quiénes somos -->
-    <article class="scene scene--split" data-chapter="6" aria-label="Quiénes éramos y quiénes somos">
+    <!-- 07. Cuántas personas éramos en 2025 y cuántas somos en 2026 -->
+    <article class="scene scene--split" data-chapter="6" aria-label="Equipo 2025 vs 2026">
       <div class="split-copy">
         <div class="kicker">${c6.kicker}</div>
         <h2 class="scene-title">${c6.title}</h2>
         <div class="period-badge">${c6.periodLabel}</div>
-        <p class="portada-areas">«${c6.quote}»</p>
+        <div class="hero-number">${c6.y2025.display} → ${c6.y2026.display}<span class="currency">personas</span></div>
+        <div class="sub-metrics">
+          <div class="metric-row">
+            <span>2025</span>
+            <strong>${c6.y2025.label}</strong>
+          </div>
+          <div class="metric-row">
+            <span>2026</span>
+            <strong>${c6.y2026.label}</strong>
+          </div>
+        </div>
+        <p class="editorial-note">${c6.y2025.note}</p>
       </div>
       <div></div>
     </article>
 
-    <!-- 08. Cuántas personas éramos en 2025 y cuántas somos en 2026 -->
-    <article class="scene scene--split" data-chapter="7" aria-label="Equipo 2025 vs 2026">
+    <!-- 08. Qué aprendimos en el 2026 -->
+    <article class="scene scene--split" data-chapter="7" aria-label="Qué aprendimos en el 2026">
       <div class="split-copy">
         <div class="kicker">${c7.kicker}</div>
         <h2 class="scene-title">${c7.title}</h2>
         <div class="period-badge">${c7.periodLabel}</div>
-        <div class="hero-number">${c7.y2025.display} → ${c7.y2026.display}<span class="currency">personas</span></div>
-        <div class="sub-metrics">
-          <div class="metric-row">
-            <span>2025</span>
-            <strong>${c7.y2025.label}</strong>
-          </div>
-          <div class="metric-row">
-            <span>2026</span>
-            <strong>${c7.y2026.label}</strong>
-          </div>
-        </div>
-        <p class="editorial-note">${c7.y2025.note}</p>
-      </div>
-      <div></div>
-    </article>
-
-    <!-- 09. Qué aprendimos en el 2026 -->
-    <article class="scene scene--split" data-chapter="8" aria-label="Qué aprendimos en el 2026">
-      <div class="split-copy">
-        <div class="kicker">${c8.kicker}</div>
-        <h2 class="scene-title">${c8.title}</h2>
-        <div class="period-badge">${c8.periodLabel}</div>
-        <p class="portada-areas">${c8.coreLearning}</p>
+        <p class="portada-areas">${c7.coreLearning}</p>
         <p class="editorial-note">Reto clave atendido: mantener la continuidad de los servicios y cuidar la rentabilidad ante requerimientos simultáneos.</p>
       </div>
       <div></div>
     </article>
 
-    <!-- 10. Porcentaje de Crecimiento vs. el año anterior -->
-    <article class="scene scene--split" data-chapter="9" aria-label="Porcentaje de crecimiento vs año anterior">
+    <!-- 09. Porcentaje de Crecimiento vs. el año anterior -->
+    <article class="scene scene--split" data-chapter="8" aria-label="Porcentaje de crecimiento vs año anterior">
       <div class="split-copy">
-        <div class="kicker">${c9.kicker}</div>
-        <h2 class="scene-title">${c9.title}</h2>
-        <div class="period-badge">${c9.periodLabel}</div>
-        <div class="hero-number">${c9.headlinePct}</div>
-        <p class="portada-areas" style="margin-top:-6px">${c9.headlineLabel}</p>
+        <div class="kicker">${c8.kicker}</div>
+        <h2 class="scene-title">${c8.title}</h2>
+        <div class="period-badge">${c8.periodLabel}</div>
+        <div class="hero-number">${c8.headlinePct}</div>
+        <p class="portada-areas" style="margin-top:-6px">${c8.headlineLabel}</p>
         <div class="sub-metrics">
           <div class="metric-row">
             <span>Motor principal · Reclutamiento (ESE)</span>
@@ -236,27 +225,27 @@ function buildDesktopScenes(container, data) {
       <div></div>
     </article>
 
-    <!-- 11. Metas para el 2027 -->
-    <article class="scene scene--split" data-chapter="10" aria-label="Metas para el 2027">
+    <!-- 10. Metas para el 2027 -->
+    <article class="scene scene--split" data-chapter="9" aria-label="Metas para el 2027">
       <div class="split-copy">
-        <div class="kicker">${c10.kicker}</div>
-        <h2 class="scene-title">${c10.title}</h2>
-        <div class="period-badge">${c10.periodLabel}</div>
+        <div class="kicker">${c9.kicker}</div>
+        <h2 class="scene-title">${c9.title}</h2>
+        <div class="period-badge">${c9.periodLabel}</div>
         <ul class="priority-list">
-          ${c10.suggestedTargets.map((item) => `<li>${item}</li>`).join('')}
+          ${c9.suggestedTargets.map((item) => `<li>${item}</li>`).join('')}
         </ul>
       </div>
       <div></div>
     </article>
 
-    <!-- 12. Cierre -->
-    <article class="scene scene--split" data-chapter="11" aria-label="Cierre">
+    <!-- 11. Cierre -->
+    <article class="scene scene--split" data-chapter="10" aria-label="Cierre">
       <div class="split-copy">
-        <div class="kicker">${c11.kicker}</div>
-        <h2 class="scene-title serif-italic" style="font-size:clamp(2.8rem,4.8vw,4.8rem)">${c11.titleItalic}</h2>
-        <p class="portada-areas">${c11.closingCopy}</p>
+        <div class="kicker">${c10.kicker}</div>
+        <h2 class="scene-title serif-italic" style="font-size:clamp(2.8rem,4.8vw,4.8rem)">${c10.titleItalic}</h2>
+        <p class="portada-areas">${c10.closingCopy}</p>
         <ul class="priority-list">
-          ${c11.priorities.map((p) => `<li>${p}</li>`).join('')}
+          ${c10.priorities.map((p) => `<li>${p}</li>`).join('')}
         </ul>
       </div>
       <div></div>
@@ -308,7 +297,7 @@ function buildStaticMonthlySVG(c2) {
 }
 
 function buildStaticFlow(container, data) {
-  const [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11] = data.chapters;
+  const [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10] = data.chapters;
 
   container.innerHTML = `
     <section class="flow-section flow-section--hero">
@@ -376,48 +365,39 @@ function buildStaticFlow(container, data) {
       <div class="kicker">${c6.kicker}</div>
       <h2>${c6.title}</h2>
       <div class="flow-grid-2">
-        <div class="flow-stat"><div class="flow-stat-val" style="font-size:1.25rem">${c6.before.year}</div><div class="flow-stat-label">${c6.before.summary}</div></div>
-        <div class="flow-stat"><div class="flow-stat-val" style="font-size:1.25rem">${c6.now.year}</div><div class="flow-stat-label">${c6.now.summary}</div></div>
+        <div class="flow-stat"><div class="flow-stat-val">${c6.y2025.display}</div><div class="flow-stat-label">${c6.y2025.label} · ${c6.y2025.note}</div></div>
+        <div class="flow-stat"><div class="flow-stat-val">${c6.y2026.display}</div><div class="flow-stat-label">${c6.y2026.label} · ${c6.y2026.note}</div></div>
       </div>
     </section>
 
     <section class="flow-section">
       <div class="kicker">${c7.kicker}</div>
       <h2>${c7.title}</h2>
-      <div class="flow-grid-2">
-        <div class="flow-stat"><div class="flow-stat-val">${c7.y2025.display}</div><div class="flow-stat-label">${c7.y2025.label} · ${c7.y2025.note}</div></div>
-        <div class="flow-stat"><div class="flow-stat-val">${c7.y2026.display}</div><div class="flow-stat-label">${c7.y2026.label} · ${c7.y2026.note}</div></div>
-      </div>
+      <p class="portada-areas">${c7.coreLearning}</p>
+      <ul class="priority-list">${c7.pillars.map((p) => `<li><strong>${p.name}:</strong>&nbsp;${p.desc}</li>`).join('')}</ul>
     </section>
 
     <section class="flow-section">
       <div class="kicker">${c8.kicker}</div>
       <h2>${c8.title}</h2>
-      <p class="portada-areas">${c8.coreLearning}</p>
-      <ul class="priority-list">${c8.pillars.map((p) => `<li><strong>${p.name}:</strong>&nbsp;${p.desc}</li>`).join('')}</ul>
+      <div class="flow-grid-2">
+        ${c8.metrics.map((m) => `<div class="flow-stat"><div class="flow-stat-val">${m.value}</div><div class="flow-stat-label">${m.label}</div></div>`).join('')}
+      </div>
     </section>
 
     <section class="flow-section">
       <div class="kicker">${c9.kicker}</div>
       <h2>${c9.title}</h2>
       <div class="flow-grid-2">
-        ${c9.metrics.map((m) => `<div class="flow-stat"><div class="flow-stat-val">${m.value}</div><div class="flow-stat-label">${m.label}</div></div>`).join('')}
+        ${c9.areaPriorities.map((a) => `<div class="flow-stat"><div class="flow-stat-val" style="font-size:1.2rem">${a.area}</div><div class="flow-stat-label">${a.goal}</div></div>`).join('')}
       </div>
-    </section>
-
-    <section class="flow-section">
-      <div class="kicker">${c10.kicker}</div>
-      <h2>${c10.title}</h2>
-      <div class="flow-grid-2">
-        ${c10.areaPriorities.map((a) => `<div class="flow-stat"><div class="flow-stat-val" style="font-size:1.2rem">${a.area}</div><div class="flow-stat-label">${a.goal}</div></div>`).join('')}
-      </div>
-      <ul class="priority-list" style="margin-top:16px">${c10.suggestedTargets.map((s) => `<li>${s}</li>`).join('')}</ul>
+      <ul class="priority-list" style="margin-top:16px">${c9.suggestedTargets.map((s) => `<li>${s}</li>`).join('')}</ul>
     </section>
 
     <section class="flow-section flow-section--hero">
-      <div class="kicker">${c11.kicker}</div>
-      <h2 class="serif-italic">${c11.titleItalic}</h2>
-      <p class="portada-areas">${c11.closingCopy}</p>
+      <div class="kicker">${c10.kicker}</div>
+      <h2 class="serif-italic">${c10.titleItalic}</h2>
+      <p class="portada-areas">${c10.closingCopy}</p>
     </section>
   `;
 }

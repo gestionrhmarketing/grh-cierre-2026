@@ -63,12 +63,11 @@ export function createFrameMorph(svgEl, data) {
   const chServ = data.chapters[3];
   const chMetas26 = data.chapters[4];
   const chCartera = data.chapters[5];
-  const chIdent = data.chapters[6];
-  const chPersonas = data.chapters[7];
-  const chAprend = data.chapters[8];
-  const chCrec = data.chapters[9];
-  const chMetas27 = data.chapters[10];
-  const chCierre = data.chapters[11];
+  const chPersonas = data.chapters[6];
+  const chAprend = data.chapters[7];
+  const chCrec = data.chapters[8];
+  const chMetas27 = data.chapters[9];
+  const chCierre = data.chapters[10];
 
   // ---------- Defs: solo gradientes GPU (CERO feGaussianBlur) ----------
   const defs = el('defs', {}, svgEl);
@@ -289,56 +288,18 @@ export function createFrameMorph(svgEl, data) {
   });
 
   // ========================================================================
-  // 6. QUIÉNES ÉRAMOS Y QUIÉNES SOMOS (sin cuadros gris/rojo; texto editorial directo a la derecha)
-  // ========================================================================
-  function addWrappedParagraph(parent, x, y, text, maxChars, fill, fontSize = '21', lineHeight = 32) {
-    const words = text.split(' ');
-    const lines = [];
-    let cur = '';
-    for (const w of words) {
-      if ((cur + ' ' + w).trim().length > maxChars && cur) {
-        lines.push(cur);
-        cur = w;
-      } else {
-        cur = (cur + ' ' + w).trim();
-      }
-    }
-    if (cur) lines.push(cur);
-    lines.forEach((ln, li) => {
-      el('text', { x, y: y + li * lineHeight, fill, 'font-size': fontSize, 'font-weight': '400' }, parent).textContent = ln;
-    });
-    return lines.length * lineHeight;
-  }
-
-  const gIdent = el('g', { opacity: '0' }, svgEl);
-  // Bloque 2025
-  el('rect', { x: '816', y: '214', width: '4', height: '148', rx: '2', fill: '#747c8a' }, gIdent);
-  el('text', { x: '842', y: '234', fill: '#a3aab6', 'font-size': '14', 'font-weight': '700', 'letter-spacing': '1.8' }, gIdent).textContent = '2025 · QUIÉNES ÉRAMOS';
-  addWrappedParagraph(gIdent, 842, 278, chIdent.before.summary, 52, '#d7dbe2', '21', 33);
-
-  // Separador horizontal sutil
-  el('line', { x1: '816', y1: '434', x2: '1496', y2: '434', stroke: 'rgba(255,255,255,0.1)', 'stroke-width': '1' }, gIdent);
-
-  // Bloque 2026
-  el('rect', { x: '816', y: '482', width: '4', height: '154', rx: '2', fill: '#c21c25' }, gIdent);
-  el('text', { x: '842', y: '502', fill: '#ffffff', 'font-size': '14', 'font-weight': '700', 'letter-spacing': '1.8' }, gIdent).textContent = '2026 · QUIÉNES SOMOS';
-  addWrappedParagraph(gIdent, 842, 546, chIdent.now.summary, 52, '#ffffff', '21', 33);
-
-  // ========================================================================
-  // 7. CUÁNTAS PERSONAS ÉRAMOS EN 2025 Y CUÁNTAS SOMOS EN 2026 (puntos progresivos por scroll)
+  // 6. CUÁNTAS PERSONAS ÉRAMOS EN 2025 (3) Y CUÁNTAS SOMOS EN 2026 (5)
   // ========================================================================
   const gPersonas = el('g', { opacity: '0' }, svgEl);
   el('rect', { x: '816', y: '198', width: '326', height: '390', rx: '14', fill: 'rgba(28,33,43,0.92)' }, gPersonas);
   el('text', { x: '979', y: '252', 'text-anchor': 'middle', fill: '#98a0ae', 'font-size': '16', 'font-weight': '700', 'letter-spacing': '2' }, gPersonas).textContent = 'EQUIPO 2025';
-  el('text', { x: '979', y: '392', 'text-anchor': 'middle', fill: '#d7dbe2', 'font-size': '104', 'font-weight': '700', style: 'font-variant-numeric: tabular-nums;' }, gPersonas).textContent = chPersonas.y2025.display;
-  el('text', { x: '979', y: '448', 'text-anchor': 'middle', fill: '#98a0ae', 'font-size': '16' }, gPersonas).textContent = 'personas (aproximado)';
-  // 5 puntos base + 3 activos que se encienden uno por uno con el scroll
+  el('text', { x: '979', y: '392', 'text-anchor': 'middle', fill: '#d7dbe2', 'font-size': '116', 'font-weight': '700', style: 'font-variant-numeric: tabular-nums;' }, gPersonas).textContent = chPersonas.y2025.display;
+  el('text', { x: '979', y: '448', 'text-anchor': 'middle', fill: '#98a0ae', 'font-size': '16' }, gPersonas).textContent = 'personas';
+  // 3 puntos que se encienden uno por uno con el scroll
   const dots2025 = [];
-  for (let i = 0; i < 5; i++) {
-    el('circle', { cx: 889 + i * 45, cy: '518', r: '12', fill: 'rgba(163,170,182,0.18)' }, gPersonas);
-    if (i < 3) {
-      dots2025.push(el('circle', { cx: 889 + i * 45, cy: '518', r: '12', fill: '#a3aab6', opacity: '0' }, gPersonas));
-    }
+  for (let i = 0; i < 3; i++) {
+    el('circle', { cx: 934 + i * 45, cy: '518', r: '12', fill: 'rgba(163,170,182,0.18)' }, gPersonas);
+    dots2025.push(el('circle', { cx: 934 + i * 45, cy: '518', r: '12', fill: '#a3aab6', opacity: '0' }, gPersonas));
   }
 
   el('rect', { x: '1170', y: '198', width: '326', height: '390', rx: '14', fill: 'rgba(194,28,37,0.24)' }, gPersonas);
@@ -352,7 +313,7 @@ export function createFrameMorph(svgEl, data) {
   }
 
   el('rect', { x: '816', y: '616', width: '680', height: '66', rx: '10', fill: 'rgba(24,28,36,0.9)' }, gPersonas);
-  el('text', { x: '1156', y: '655', 'text-anchor': 'middle', fill: '#d7dbe2', 'font-size': '14.5' }, gPersonas).textContent = 'Estructura 2025 aproximada (3–5 colaboradores) consolidada en 5 personas durante 2026.';
+  el('text', { x: '1156', y: '655', 'text-anchor': 'middle', fill: '#d7dbe2', 'font-size': '14.5' }, gPersonas).textContent = 'Estructura de 3 colaboradores en 2025 consolidada en 5 personas durante 2026.';
 
   // ========================================================================
   // 8. QUÉ APRENDIMOS EN EL 2026 (5 pilares)
@@ -430,13 +391,13 @@ export function createFrameMorph(svgEl, data) {
   }
 
   // ========================================================================
-  // RENDER DETERMINISTA POR SCROLL t ∈ [0, 12]
+  // RENDER DETERMINISTA POR SCROLL t ∈ [0, 11]
   // ========================================================================
   function render(t) {
-    // 0 -> 1 -> 2..10 -> 11 (el marco se disuelve al entrar Cierre en t=10.8)
+    // 0 -> 1 -> 2..9 -> 10 (el marco se disuelve al entrar Cierre en t=9.8)
     const pToV = smoothstep(0.42, 1.04, t);
     const vToR = smoothstep(1.72, 2.24, t);
-    const frameExit = 1 - smoothstep(10.82, 11.18, t);
+    const frameExit = 1 - smoothstep(9.82, 10.18, t);
 
     let fx = lerp(0, vBox.x, pToV);
     let fy = lerp(0, vBox.y, pToV);
@@ -535,42 +496,39 @@ export function createFrameMorph(svgEl, data) {
       areaBars.forEach((a) => a.bar.setAttribute('width', (a.targetW * cg).toFixed(1)));
     }
 
-    // 6. Quiénes éramos y quiénes somos
-    gIdent.setAttribute('opacity', band(t, 5.86, 6.16, 6.82, 7.08).toFixed(3));
-
-    // 7. Personas 2025 vs 2026: puntos se encienden uno por uno al avanzar el scroll
-    const perOp = band(t, 6.86, 7.16, 7.82, 8.08);
+    // 6. Personas 2025 vs 2026: puntos se encienden uno por uno al avanzar el scroll
+    const perOp = band(t, 5.86, 6.16, 6.82, 7.08);
     gPersonas.setAttribute('opacity', perOp.toFixed(3));
     if (perOp > 0.001) {
       dots2025.forEach((dot, idx) => {
-        const start = 6.98 + idx * 0.1;
+        const start = 5.98 + idx * 0.1;
         dot.setAttribute('opacity', smoothstep(start, start + 0.09, t).toFixed(3));
       });
       dots2026.forEach((dot, idx) => {
-        const start = 7.22 + idx * 0.085;
+        const start = 6.22 + idx * 0.085;
         dot.setAttribute('opacity', smoothstep(start, start + 0.08, t).toFixed(3));
       });
     }
 
-    // 8. Qué aprendimos
-    gAprend.setAttribute('opacity', band(t, 7.86, 8.16, 8.82, 9.08).toFixed(3));
+    // 7. Qué aprendimos
+    gAprend.setAttribute('opacity', band(t, 6.86, 7.16, 7.82, 8.08).toFixed(3));
 
-    // 9. Porcentaje de crecimiento
-    const crOp = band(t, 8.86, 9.16, 9.82, 10.08);
+    // 8. Porcentaje de crecimiento
+    const crOp = band(t, 7.86, 8.16, 8.82, 9.08);
     gCrec.setAttribute('opacity', crOp.toFixed(3));
     if (crOp > 0.001) {
-      const cg = smoothstep(8.92, 9.38, t);
+      const cg = smoothstep(7.92, 8.38, t);
       crecBars.forEach((c) => c.b.setAttribute('width', (c.targetW * cg).toFixed(1)));
     }
 
-    // 10. Metas 2027
-    gMetas27.setAttribute('opacity', band(t, 9.86, 10.16, 10.82, 11.08).toFixed(3));
+    // 9. Metas 2027
+    gMetas27.setAttribute('opacity', band(t, 8.86, 9.16, 9.82, 10.08).toFixed(3));
 
-    // 11. Cierre (3 líneas convergentes)
-    const clOp = smoothstep(10.86, 11.18, t);
+    // 10. Cierre (3 líneas convergentes)
+    const clOp = smoothstep(9.86, 10.18, t);
     gClose.setAttribute('opacity', clOp.toFixed(3));
     if (clOp > 0.001) {
-      const ld = smoothstep(10.94, 11.56, t);
+      const ld = smoothstep(9.94, 10.56, t);
       closeLines.forEach((pe) => pe.setAttribute('stroke-dashoffset', (720 * (1 - ld)).toFixed(1)));
     }
   }
