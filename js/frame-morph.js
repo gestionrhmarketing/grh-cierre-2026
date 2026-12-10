@@ -238,19 +238,18 @@ export function createFrameMorph(svgEl, data) {
   el('text', { x: '840', y: '735', fill: '#ffffff', 'font-size': '16', 'font-weight': '600' }, gServ).textContent = 'Normas: Proyecto NOM-035 en distintas ubicaciones';
 
   // ========================================================================
-  // 4. METAS 2026 (gris hasta meta 100%, rojo al superar la línea de meta)
+  // 4. METAS 2026 (toda la barra es gris debajo de la meta; al pasarla, toda se vuelve roja)
   // ========================================================================
   const gMetas26 = el('g', { opacity: '0' }, svgEl);
   el('text', { x: '816', y: '188', fill: '#98a0ae', 'font-size': '13.5', 'font-weight': '600', 'letter-spacing': '1.6' }, gMetas26).textContent = 'CUMPLIMIENTO DE META DE FACTURACIÓN 2026';
   el('rect', { x: '816', y: '218', width: '680', height: '72', rx: '10', fill: 'rgba(255,255,255,0.06)' }, gMetas26);
   const m26GoalW = 680 * (100 / 155.6);
-  const m26OverW = 680 - m26GoalW;
   const m26LineX = 816 + m26GoalW;
-  // Segmento 0% -> 100% en gris neutro; segmento 100% -> 155.6% en rojo oficial #C21C25
-  const m26FactGray = el('rect', { x: '816', y: '218', width: '0', height: '72', rx: '8', fill: 'url(#gradGrayBar)' }, gMetas26);
-  const m26FactRed = el('rect', { x: m26LineX.toFixed(1), y: '218', width: '0', height: '72', rx: '0', fill: 'url(#gradRedBar)' }, gMetas26);
+  const m26FactGray = el('rect', { x: '816', y: '218', width: '0', height: '72', rx: '10', fill: 'url(#gradGrayBar)' }, gMetas26);
+  const m26FactRed = el('rect', { x: '816', y: '218', width: '0', height: '72', rx: '10', fill: 'url(#gradRedBar)', opacity: '0' }, gMetas26);
   el('line', { x1: m26LineX, y1: '206', x2: m26LineX, y2: '302', stroke: '#ffffff', 'stroke-width': '1.6', 'stroke-dasharray': '5 5', opacity: '0.85' }, gMetas26);
-  el('text', { x: '842', y: '264', fill: '#11141a', 'font-size': '32', 'font-weight': '700', style: 'font-variant-numeric: tabular-nums;' }, gMetas26).textContent = '155.6%';
+  const m26PctTxt = el('text', { x: '842', y: '264', fill: '#11141a', 'font-size': '32', 'font-weight': '700', style: 'font-variant-numeric: tabular-nums;' }, gMetas26);
+  m26PctTxt.textContent = '155.6%';
   el('text', { x: '1472', y: '262', 'text-anchor': 'end', fill: '#ffffff', 'font-size': '18', 'font-weight': '700', style: 'font-variant-numeric: tabular-nums;' }, gMetas26).textContent = '$4,718,322.24 MXN';
   el('text', { x: m26LineX, y: '322', 'text-anchor': 'middle', fill: '#d7dbe2', 'font-size': '13' }, gMetas26).textContent = 'Meta 100% ($3,032,178.58)';
 
@@ -290,9 +289,9 @@ export function createFrameMorph(svgEl, data) {
   });
 
   // ========================================================================
-  // 6. QUIÉNES ÉRAMOS Y QUIÉNES SOMOS (con salto de línea limpio dentro de cada cuadro)
+  // 6. QUIÉNES ÉRAMOS Y QUIÉNES SOMOS (sin cuadros gris/rojo; texto editorial directo a la derecha)
   // ========================================================================
-  function addWrappedBullet(parent, x, y, text, maxChars, fill, weight = '400') {
+  function addWrappedParagraph(parent, x, y, text, maxChars, fill, fontSize = '21', lineHeight = 32) {
     const words = text.split(' ');
     const lines = [];
     let cur = '';
@@ -306,30 +305,24 @@ export function createFrameMorph(svgEl, data) {
     }
     if (cur) lines.push(cur);
     lines.forEach((ln, li) => {
-      el('text', { x: li === 0 ? x : x + 12, y: y + li * 22, fill, 'font-size': '14.5', 'font-weight': weight }, parent).textContent = li === 0 ? '• ' + ln : ln;
+      el('text', { x, y: y + li * lineHeight, fill, 'font-size': fontSize, 'font-weight': '400' }, parent).textContent = ln;
     });
+    return lines.length * lineHeight;
   }
 
   const gIdent = el('g', { opacity: '0' }, svgEl);
-  // Columna 2025
-  el('rect', { x: '816', y: '188', width: '326', height: '488', rx: '14', fill: 'rgba(28,33,43,0.9)' }, gIdent);
-  el('rect', { x: '816', y: '188', width: '326', height: '5', fill: '#747c8a' }, gIdent);
-  el('text', { x: '844', y: '242', fill: '#a3aab6', 'font-size': '14', 'font-weight': '700', 'letter-spacing': '1.6' }, gIdent).textContent = '2025 · QUIÉNES ÉRAMOS';
-  el('text', { x: '844', y: '312', fill: '#d7dbe2', 'font-size': '44', 'font-weight': '700' }, gIdent).textContent = '3 a 5';
-  el('text', { x: '844', y: '344', fill: '#98a0ae', 'font-size': '15' }, gIdent).textContent = 'colaboradores';
-  chIdent.before.points.forEach((pt, idx) => {
-    addWrappedBullet(gIdent, 844, 412 + idx * 72, pt, 27, '#d7dbe2', '400');
-  });
+  // Bloque 2025
+  el('rect', { x: '816', y: '214', width: '4', height: '148', rx: '2', fill: '#747c8a' }, gIdent);
+  el('text', { x: '842', y: '234', fill: '#a3aab6', 'font-size': '14', 'font-weight': '700', 'letter-spacing': '1.8' }, gIdent).textContent = '2025 · QUIÉNES ÉRAMOS';
+  addWrappedParagraph(gIdent, 842, 278, chIdent.before.summary, 52, '#d7dbe2', '21', 33);
 
-  // Columna 2026
-  el('rect', { x: '1170', y: '188', width: '326', height: '488', rx: '14', fill: 'rgba(194,28,37,0.18)' }, gIdent);
-  el('rect', { x: '1170', y: '188', width: '326', height: '5', fill: '#c21c25' }, gIdent);
-  el('text', { x: '1198', y: '242', fill: '#ffffff', 'font-size': '14', 'font-weight': '700', 'letter-spacing': '1.6' }, gIdent).textContent = '2026 · QUIÉNES SOMOS';
-  el('text', { x: '1198', y: '312', fill: '#ffffff', 'font-size': '44', 'font-weight': '700' }, gIdent).textContent = '5 personas';
-  el('text', { x: '1198', y: '344', fill: '#f3d7d9', 'font-size': '15' }, gIdent).textContent = 'equipo consolidado';
-  chIdent.now.points.forEach((pt, idx) => {
-    addWrappedBullet(gIdent, 1198, 412 + idx * 72, pt, 27, '#ffffff', '500');
-  });
+  // Separador horizontal sutil
+  el('line', { x1: '816', y1: '434', x2: '1496', y2: '434', stroke: 'rgba(255,255,255,0.1)', 'stroke-width': '1' }, gIdent);
+
+  // Bloque 2026
+  el('rect', { x: '816', y: '482', width: '4', height: '154', rx: '2', fill: '#c21c25' }, gIdent);
+  el('text', { x: '842', y: '502', fill: '#ffffff', 'font-size': '14', 'font-weight': '700', 'letter-spacing': '1.8' }, gIdent).textContent = '2026 · QUIÉNES SOMOS';
+  addWrappedParagraph(gIdent, 842, 546, chIdent.now.summary, 52, '#ffffff', '21', 33);
 
   // ========================================================================
   // 7. CUÁNTAS PERSONAS ÉRAMOS EN 2025 Y CUÁNTAS SOMOS EN 2026 (puntos progresivos por scroll)
@@ -374,16 +367,16 @@ export function createFrameMorph(svgEl, data) {
   });
 
   // ========================================================================
-  // 9. PORCENTAJE DE CRECIMIENTO VS. EL AÑO ANTERIOR
+  // 9. PORCENTAJE DE CRECIMIENTO VS. EL AÑO ANTERIOR (4 barras sin utilidad/margen)
   // ========================================================================
   const gCrec = el('g', { opacity: '0' }, svgEl);
-  el('text', { x: '816', y: '164', fill: '#98a0ae', 'font-size': '13.5', 'font-weight': '600', 'letter-spacing': '1.6' }, gCrec).textContent = 'VARIACIÓN 2026 VS. 2025 (ENERO–NOVIEMBRE)';
+  el('text', { x: '816', y: '192', fill: '#98a0ae', 'font-size': '13.5', 'font-weight': '600', 'letter-spacing': '1.6' }, gCrec).textContent = 'VARIACIÓN 2026 VS. 2025 (ENERO–NOVIEMBRE)';
   const crecBars = chCrec.metrics.map((m, idx) => {
-    const y = 198 + idx * 84;
-    el('text', { x: '816', y: y, fill: '#d7dbe2', 'font-size': '15', 'font-weight': '500' }, gCrec).textContent = m.label;
-    el('text', { x: '1496', y: y, 'text-anchor': 'end', fill: '#ffffff', 'font-size': '17', 'font-weight': '700', style: 'font-variant-numeric: tabular-nums;' }, gCrec).textContent = m.value;
-    el('rect', { x: '816', y: y + 14, width: '680', height: '24', rx: '6', fill: 'rgba(255,255,255,0.07)' }, gCrec);
-    const b = el('rect', { x: '816', y: y + 14, width: '0', height: '24', rx: '6', fill: m.negative ? 'url(#gradGrayBar)' : 'url(#gradRedBar)' }, gCrec);
+    const y = 248 + idx * 124;
+    el('text', { x: '816', y: y, fill: '#d7dbe2', 'font-size': '17', 'font-weight': '500' }, gCrec).textContent = m.label;
+    el('text', { x: '1496', y: y, 'text-anchor': 'end', fill: '#ffffff', 'font-size': '20', 'font-weight': '700', style: 'font-variant-numeric: tabular-nums;' }, gCrec).textContent = m.value;
+    el('rect', { x: '816', y: y + 18, width: '680', height: '32', rx: '7', fill: 'rgba(255,255,255,0.07)' }, gCrec);
+    const b = el('rect', { x: '816', y: y + 18, width: '0', height: '32', rx: '7', fill: 'url(#gradRedBar)' }, gCrec);
     return { b, targetW: 680 * (m.pctBar / 100) };
   });
 
@@ -521,15 +514,17 @@ export function createFrameMorph(svgEl, data) {
       sBar26.setAttribute('width', (680 * sg).toFixed(1));
     }
 
-    // 4. Metas 2026: primero llena en gris hasta meta 100%, luego continúa en rojo al superarla
+    // 4. Metas 2026: toda la barra es gris debajo de la meta; al cruzarla, toda cambia a rojo
     const m26Op = band(t, 3.86, 4.16, 4.82, 5.08);
     gMetas26.setAttribute('opacity', m26Op.toFixed(3));
     if (m26Op > 0.001) {
       const totalProg = smoothstep(3.92, 4.44, t) * 680;
-      const grayW = Math.min(totalProg, m26GoalW);
-      const redW = Math.max(0, totalProg - m26GoalW);
-      m26FactGray.setAttribute('width', grayW.toFixed(1));
-      m26FactRed.setAttribute('width', redW.toFixed(1));
+      const wStr = totalProg.toFixed(1);
+      m26FactGray.setAttribute('width', wStr);
+      m26FactRed.setAttribute('width', wStr);
+      const passedGoal = smoothstep(m26GoalW - 6, m26GoalW + 6, totalProg);
+      m26FactRed.setAttribute('opacity', passedGoal.toFixed(3));
+      m26PctTxt.setAttribute('fill', passedGoal >= 0.5 ? '#ffffff' : '#11141a');
     }
 
     // 5. Volumen y Cartera

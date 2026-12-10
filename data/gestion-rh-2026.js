@@ -243,11 +243,8 @@ export const PRESENTATION_DATA = Object.freeze({
       metrics: [
         { label: 'Reclutamiento y Selección (facturación)', value: '+309.7%', pctBar: 100, negative: false },
         { label: 'Facturación total Gestión RH', value: '+94.5%', pctBar: 62, negative: false },
-        { label: 'Utilidad de operación', value: '+86.2%', pctBar: 56, negative: false },
-        { label: 'Utilidad final', value: '+48.3%', pctBar: 36, negative: false },
         { label: 'Capacitación GRH (facturación)', value: '+47.0%', pctBar: 35, negative: false },
         { label: 'Cursos impartidos (194 → 263)', value: '+35.6%', pctBar: 28, negative: false },
-        { label: 'Margen de utilidad final (71.5% → 54.5%)', value: '−17.0 p.p.', pctBar: 20, negative: true },
       ],
     },
 

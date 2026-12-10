@@ -171,9 +171,7 @@ function buildDesktopScenes(container, data) {
         <div class="kicker">${c6.kicker}</div>
         <h2 class="scene-title">${c6.title}</h2>
         <div class="period-badge">${c6.periodLabel}</div>
-        <p class="portada-areas">${c6.before.summary}</p>
-        <p class="portada-areas" style="color:var(--text-primary)">${c6.now.summary}</p>
-        <p class="editorial-note">«${c6.quote}»</p>
+        <p class="portada-areas">«${c6.quote}»</p>
       </div>
       <div></div>
     </article>
@@ -226,12 +224,12 @@ function buildDesktopScenes(container, data) {
             <strong>+309.7%</strong>
           </div>
           <div class="metric-row">
-            <span>Utilidad final · Cursos impartidos</span>
-            <strong>+48.3% · +35.6%</strong>
+            <span>Capacitación GRH (facturación)</span>
+            <strong>+47.0%</strong>
           </div>
-          <div class="metric-row metric-row--caution">
-            <span>Margen de utilidad final (71.5% → 54.5%)</span>
-            <strong>−17.0 p.p.</strong>
+          <div class="metric-row">
+            <span>Cursos impartidos (194 → 263)</span>
+            <strong>+35.6%</strong>
           </div>
         </div>
       </div>
