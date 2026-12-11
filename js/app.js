@@ -82,12 +82,7 @@ function buildDesktopScenes(container, data) {
             <span>Segundo pico · Septiembre</span>
             <strong>${formatMXN(c2.highlights[1].amount)} MXN</strong>
           </div>
-          <div class="metric-row">
-            <span>Utilidad final · Margen 71.5% → 54.5%</span>
-            <strong>${formatMXN(c2.profitability.profit2026)} (+${c2.profitability.profitGrowthPct}%)</strong>
-          </div>
         </div>
-        <p class="editorial-note">${c2.note}</p>
       </div>
       <div></div>
     </article>
@@ -135,7 +130,7 @@ function buildDesktopScenes(container, data) {
           </div>
           <div class="metric-row">
             <span>Clientes atendidos · Picos de cursos</span>
-            <strong>${c4.clientsRH.total2026} · ${c4.courses.peaks}</strong>
+            <strong>${c4.courses.peaks}</strong>
           </div>
           <div class="metric-row">
             <span>Normatividad</span>
@@ -350,7 +345,6 @@ function buildStaticFlow(container, data) {
       <h2>${c2.title}</h2>
       <p class="portada-areas">${c2.summary}.</p>
       <div class="flow-visual">${buildStaticMonthlySVG(c2)}</div>
-      <p class="editorial-note" style="margin-top:12px">${c2.note}</p>
     </section>
 
     <section class="flow-section">

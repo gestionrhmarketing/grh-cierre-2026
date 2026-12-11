@@ -274,11 +274,12 @@ export const PRESENTATION_DATA = Object.freeze({
         { area: 'Inducción', goal: 'Implementar un programa formal para nuevos ingresos de Grupo DASS.' },
       ],
       suggestedTargets: [
-        'Facturación: buscar al menos +25% sobre el cierre comparable de 2026.',
-        'Capacitación: proyectar entre 290 y 300 cursos anuales.',
+        'Facturación: Aumentar $4,500,000 de facturación.',
+        'Capacitación: aumentar a 360 cursos anuales.',
         'Reclutamiento: operar CRM y medir tiempos de cobertura.',
         'Inducción: cubrir 100% de nuevos ingresos de Grupo DASS.',
         'Clientes: incrementar captación y recuperación de cartera inactiva.',
+        'Margen operativo proyectado: 45.93%',
       ],
     },
 
